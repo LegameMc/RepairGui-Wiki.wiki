@@ -1,5 +1,5 @@
 
-## Home
+## [Home](https://github.com/LegameMc/RepairGui-Wiki/wiki)
 
 * [Requirement](https://github.com/LegameMc/RepairGui-Wiki/wiki#requirement)
 * [Supported Version](https://github.com/LegameMc/RepairGui-Wiki/wiki#supported-server-version)
