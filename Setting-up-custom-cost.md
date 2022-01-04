@@ -56,3 +56,44 @@ For example, setting up PlayerPoints as one of the custom cost.
 ```
 
 When player want to repair a diamond sword that has `561/1561` durability left, the player will need to pay 520 points
+
+## Showing the price in gui
+
+As I mentioned just now, the `id` you set will be used as a part of placeholder to display in the gui.
+
+To display the price in the gui, add `%repairgui_custom_<id>%` (replace the `<id>` to the id you set in config.yml) in the button's lore
+
+For example
+
+```yaml
+    custom:
+      enable: false # This feature requires PlaceholderAPI
+      cost:
+        1:
+          id: point
+          name: points
+          balance_placeholder: '%playerpoints_points%'
+          cost: '({DURABILITY} / 2) + 20'
+          command: 'points take %player_name% %cost%'
+```
+The placeholder will be `%repairgui_custom_point%`
+
+```yml
+  accept-button:
+    item:
+      material: GREEN_STAINED_GLASS
+      display_name: '&aAccept'
+      quantity: 1
+      lore:
+        - '&aCost: ${PRICES_MONEY_FORMATTED} + {PRICES_LEVEL} level(s) + %repairgui_custom_point% points' # <--- here
+        - '&aCurrent money: ${PLAYER_MONEY}'
+        - '&aCurrent level: {PLAYER_LEVEL}'
+        - '&aCurrent point: %playerpoints_point%'
+    slot: 38
+```
+Now you can `/repairgui reload`, you should be able to see the custom cost that you just set is now displaying in the gui
+![](https://imgur.com/usPNxFp.png)
+
+After repairing the item
+
+![](https://imgur.com/hFwvOMh.png)
